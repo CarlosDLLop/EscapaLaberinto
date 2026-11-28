@@ -1,5 +1,6 @@
 import pygame
 import sys
+from core.settings import *
 
 # --- Constantes simuladas de core/settings.py ---
 SCREEN_WIDTH = 800
