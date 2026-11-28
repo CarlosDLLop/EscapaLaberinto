@@ -47,22 +47,15 @@ class LogicAgent(Entity):
             self.comprobar_tv(BC, alfa, resto, self.extender(p, False, modelo))
         )
 
-# SENSORES DEL AGENTE Y CONSTRUCCIÓN DE LA BASE DE CONOCIMIENTO
+    # SENSORES DEL AGENTE Y CONSTRUCCIÓN DE LA BASE DE CONOCIMIENTO
     def percibir_alrededor(self, player_pos, parser):
-        # Celdas ortogonales hacia las que el guardián puede desplazarse
+        #Solo detecta al jugador en las 4 celdas ortogonalmente adyacentes
+    
         vecinos = {
             'Arriba': (self.x, self.y - 1),
             'Abajo':  (self.x, self.y + 1),
             'Izq':    (self.x - 1, self.y),
             'Der':    (self.x + 1, self.y),
-        }
-
-        # Campo de percepción inmediato por dirección (frontal + diagonales adyacentes)
-        zonas_percepcion = {
-            'Arriba': [(self.x, self.y - 1), (self.x - 1, self.y - 1), (self.x + 1, self.y - 1)],
-            'Abajo':  [(self.x, self.y + 1), (self.x - 1, self.y + 1), (self.x + 1, self.y + 1)],
-            'Izq':    [(self.x - 1, self.y), (self.x - 1, self.y - 1), (self.x - 1, self.y + 1)],
-            'Der':    [(self.x + 1, self.y), (self.x + 1, self.y - 1), (self.x + 1, self.y + 1)],
         }
 
         # Valida las celdas transitables mediante Entity.get_valid_neighbors.
@@ -71,9 +64,8 @@ class LogicAgent(Entity):
         celdas_libres = {}
 
         for direccion, coord in vecinos.items():
-            esta_libre = (coord in validos)
-            celdas_libres[direccion] = esta_libre
-            percepciones[direccion] = esta_libre and (player_pos in zonas_percepcion[direccion])
+            percepciones[direccion] = (player_pos == coord)
+            celdas_libres[direccion] = (coord in validos)
 
         return percepciones, celdas_libres, vecinos
 
