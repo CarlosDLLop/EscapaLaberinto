@@ -93,15 +93,23 @@ class GameScreen:
                     dx = 1
 
                 if dx != 0 or dy != 0:
+                    # Guardar la posición del jugador antes de moverse (para el sensor del Nivel 3)
+                    pos_jugador_antes = (self.player.x, self.player.y)
+
                     # 1. Turno del Jugador
                     movimiento_valido = self.player.move(dx, dy, self.parser)
 
                     if movimiento_valido:
-                        # Verificar primero si el jugador llegó a la salida o pisó al agente
+                        # Verificar primero si el jugador llegó a la salida o chocó con el agente
                         self.check_game_state()
                         if not self.game_over:
                             # 2. Turno del Agente
-                            self.agent.take_turn((self.player.x, self.player.y), self.parser)
+                            pos_percibida = (
+                                pos_jugador_antes
+                                if isinstance(self.agent, LogicAgent)
+                                else (self.player.x, self.player.y)
+                            )
+                            self.agent.take_turn(pos_percibida, self.parser)
                             # 3. Evaluar captura tras movimiento del agente
                             self.check_game_state()
 
