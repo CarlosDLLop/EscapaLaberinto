@@ -150,9 +150,10 @@ class LogicAgent(Entity):
             if self.comprobar_tv(BC, alfa, self.simbolos, {}):
                 self.x, self.y = vecinos[direccion]
                 self.last_inference = f"BC |= Mover_{direccion}"
+                print(f"[Turno G] Pos=({self.x},{self.y}) | P={player_pos} | Perc={percepciones} -> {self.last_inference}")
                 return
 
-        # Si no hay captura inferida, consultar patrullaje
         if self.comprobar_tv(BC, lambda m: m['Patrullar'], self.simbolos, {}):
             self.x, self.y = self.siguiente_paso_patrulla(parser)
             self.last_inference = "BC |= Patrullar"
+            print(f"[Turno G] Pos=({self.x},{self.y}) | P={player_pos} | Perc={percepciones} -> {self.last_inference}")
