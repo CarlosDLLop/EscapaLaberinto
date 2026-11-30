@@ -3,9 +3,11 @@ from entities.entity import Entity
 
 class LogicAgent(Entity):
     def __init__(self, x, y):
-        super().__init__(x, y)
-        # Ruta de patrullaje del guardián
-        self.patrol_route = [(7, 1), (8, 1), (8, 2), (7, 2)] # (8,9) -> (9,9) -> (9,8) -> (8,8) -> (8,9)
+        super().__init__(x, y) 
+        #Ruta de patrullaje del guardián 
+        #(8,9) -> (9,9) -> (9,8) -> (8,8) -> (8,9) 
+
+        self.patrol_route = [(7, 1), (8, 1), (8, 2), (7, 2)] 
         self.patrol_index = 0
         self.last_inference = "Patrullar"
 
@@ -20,18 +22,15 @@ class LogicAgent(Entity):
     # FUNCIONES PARA INFERENCIA LÓGICA 
     # TELL
     def decir(self, BC, sentencia):
-        """Incorpora una nueva sentencia a la BC mediante conjunción (TELL)."""
         return lambda m: BC(m) and sentencia(m)
 
     def extender(self, p, valor, modelo):
-        """Crea una copia del modelo parcial asignando p = valor."""
         nuevo = modelo.copy()
         nuevo[p] = valor
         return nuevo
 
     # ASK
     def comprobar_tv(self, BC, alfa, simbolos, modelo):
-        """Verifica recursivamente por tablas de verdad si BC |= alfa (ASK)."""
         if len(simbolos) == 0:
             if BC(modelo):
                 return alfa(modelo)
